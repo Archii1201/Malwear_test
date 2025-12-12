@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Prediction Results</title>
+    <style>
+        table { border-collapse: collapse; width: 100%;}
+        td, th { border: 1px solid #ddd; padding: 8px; }
+        tr:nth-child(even){ background-color:#f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Prediction Results (Total: <span th:text="${count}">0</span>)</h1>
+<p><a href="/">Upload another CSV</a> | <a href="/clear">Clear results</a></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Src</th>
+        <th>Dst</th>
+        <th>Proto</th>
+        <th>Duration</th>
+        <th>Bytes</th>
+        <th>Pkts</th>
+        <th>Label</th>
+        <th>Confidence</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p, iterStat : ${predictions}">
+        <td th:text="${iterStat.index + 1}">1</td>
+        <td th:text="${p.flow.srcIp}">src</td>
+        <td th:text="${p.flow.dstIp}">dst</td>
+        <td th:text="${p.flow.proto}">proto</td>
+        <td th:text="${p.flow.duration}">duration</td>
+        <td th:text="${p.flow.totalBytes}">bytes</td>
+        <td th:text="${p.flow.pktCount}">pkts</td>
+        <td th:text="${p.label}">label</td>
+        <td th:text="${p.confidence}">conf</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Upload Flows CSV</title>
+</head>
+<body>
+<h1>Upload flows CSV</h1>
+<form method="post" enctype="multipart/form-data" action="/upload">
+    <input type="file" name="file" accept=".csv" required/>
+    <button type="submit">Upload & Predict</button>
+</form>
+
+<p><a href="/results">View Results</a></p>
+<p><a href="/health">Backend Health</a></p>
+</body>
+</html>
